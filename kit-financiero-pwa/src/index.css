@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+  --animate-entrada: entrada 0.25s ease-out;
+  --animate-toast: toast 0.3s ease-out;
+
+  /* Legibilidad: todo el texto y los números a 15 pt (20 px) como mínimo; los títulos conservan su jerarquía */
+  --text-xs: 1.25rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 1.25rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1.25rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.3;
+
+  @keyframes entrada {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes cuenta-regresiva {
+    from { width: 100%; }
+    to { width: 0%; }
+  }
+}
+
+/* Corrección: mayúsculas forzadas en captura y visualización */
+html,
+body,
+input,
+textarea,
+select {
+  text-transform: uppercase;
+}
+input[type='password'],
+input[type='email'],
+.normal-case {
+  text-transform: none;
+}
+
+body {
+  font-size: 1.25rem; /* 15 pt */
+  background: #f1f5f9;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-fino::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-fino::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 12mm;
+  }
+  body {
+    background: white;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  body:has(.modal-root) #root {
+    display: none !important;
+  }
+}

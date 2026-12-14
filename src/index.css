@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+  --animate-entrada: entrada 0.25s ease-out;
+  --animate-toast: toast 0.3s ease-out;
+
+  @keyframes entrada {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Corrección: mayúsculas forzadas en captura y visualización */
+html,
+body {
+  text-transform: uppercase;
+}
+input,
+textarea,
+select {
+  text-transform: uppercase;
+}
+input[type='password'] {
+  text-transform: none;
+}
+
+body {
+  background: #f1f5f9;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbars discretos */
+.scroll-fino::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-fino::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 12mm;
+  }
+  body {
+    background: white;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  /* Con un modal abierto se imprime solo el documento del modal */
+  body:has(.modal-root) #root {
+    display: none !important;
+  }
+}
+
+/* Los modales se montan fuera de #root: también van en mayúsculas */
+.modal-root {
+  text-transform: uppercase;
+}
