@@ -6,7 +6,7 @@
 | [kit-financiero-pwa/](kit-financiero-pwa/README.md) | **Frontend** React PWA que consume la API. |
 | raíz (`src/`, `KIT_FINANCIERO_2026.html`) | Prototipo original sin base de datos (referencia visual). |
 
-Arranque rápido (dos terminales): API → `./.venv/Scripts/python.exe -m uvicorn app.main:app --port 8000` · Frontend → `npm run dev --prefix kit-financiero-pwa` y abrir http://localhost:5174.
+Arranque rápido (dos terminales): API → `./.venv/Scripts/python.exe -m uvicorn app.main:app --port 8000` · Frontend → `npm run dev` y abrir http://localhost:5174.
 
 ---
 
